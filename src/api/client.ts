@@ -7,7 +7,7 @@ export async function apiPost<T>(path: string, body: FormData): Promise<T> {
   try {
     response = await fetch(`${API_URL}${path}`, { method: 'POST', body })
   } catch {
-    throw new ApiError('No se pudo conectar con el backend. Verificá tu conexión o que el servicio esté disponible.')
+    throw new ApiError('No se pudo conectar con el backend. Verifica tu conexión o que el servicio esté disponible.')
   }
 
   if (!response.ok) {

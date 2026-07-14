@@ -1,3 +1,5 @@
+import { FileIcon, TrashIcon, UploadCloudIcon } from './icons'
+
 interface FileUploaderProps {
   files: File[]
   onFilesChange: (files: FileList | File[]) => void
@@ -9,14 +11,15 @@ export function FileUploader({ files, onFilesChange, onRemove, disabled }: FileU
   return (
     <div className="space-y-3">
       <label
-        className={`flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-8 text-center transition-colors ${
+        className={`flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed px-4 py-5 text-center transition-colors ${
           disabled
-            ? 'cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400'
-            : 'cursor-pointer border-slate-300 text-slate-600 hover:border-purple-400 hover:bg-purple-50'
+            ? 'cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400'
+            : 'cursor-pointer border-neutral-300 text-neutral-600 hover:border-emerald-400 hover:bg-emerald-50'
         }`}
       >
-        <span className="font-medium">Hacé clic para elegir facturas XML</span>
-        <span className="text-sm text-slate-400">o arrastralas acá — podés seleccionar varias a la vez</span>
+        <UploadCloudIcon className={`h-6 w-6 ${disabled ? 'text-neutral-300' : 'text-emerald-600'}`} />
+        <span className="text-sm font-medium">Elige facturas XML</span>
+        <span className="text-xs text-neutral-400">o arrástralas aquí — puedes elegir varias</span>
         <input
           type="file"
           multiple
@@ -31,17 +34,19 @@ export function FileUploader({ files, onFilesChange, onRemove, disabled }: FileU
       </label>
 
       {files.length > 0 && (
-        <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">
+        <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200">
           {files.map((file, index) => (
-            <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
-              <span className="truncate text-slate-700">{file.name}</span>
+            <li key={`${file.name}-${index}`} className="flex items-center gap-2.5 px-3.5 py-2 text-sm">
+              <FileIcon className="h-4 w-4 shrink-0 text-neutral-400" />
+              <span className="min-w-0 flex-1 truncate text-neutral-700">{file.name}</span>
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => onRemove(index)}
-                className="shrink-0 text-slate-400 hover:text-red-500 disabled:opacity-40"
+                aria-label={`Quitar ${file.name}`}
+                className="shrink-0 rounded-md p-1 text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40"
               >
-                Quitar
+                <TrashIcon className="h-4 w-4" />
               </button>
             </li>
           ))}

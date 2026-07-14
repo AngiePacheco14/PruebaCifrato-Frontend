@@ -6,6 +6,7 @@ export type TaxType = 'RETEFUENTE' | 'RETEIVA' | 'RETEICA'
 export interface CalculationDTO {
   tax_type: TaxType
   concept_id: number | null
+  concept_name: string | null
   base_amount: string
   tariff_applied: string
   calculated_value: string
